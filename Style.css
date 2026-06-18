@@ -1,0 +1,349 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0d1117;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    transition: background-color 0.4s ease, color 0.4s ease;
+    /* Proíbe terminantemente qualquer rolagem para os lados */
+    overflow-x: hidden; 
+}
+
+/* Regras para o Modo Claro */
+/* =======================================================
+   REGRAS DO MODO CLARO (CORRIGIDO)
+   ======================================================= */
+
+/* 1. Altera o fundo geral da tela */
+body.light-mode {
+    background-color: #f6f8fa; /* Cinza bem claro, estilo GitHub */
+    color: #1f2328;            /* Texto geral escuro */
+}
+
+/* 2. 🌟 O TRUQUE: Altera o fundo do CARD para claro também */
+body.light-mode .container {
+    background-color: #ffffff; /* Card fica branco puro */
+    border-color: #d0d7de;     /* Borda do card fica cinza clara */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05); /* Sombra muito mais suave para o modo claro */
+}
+
+/* 3. Garante que o Nome (h1) fique escuro */
+body.light-mode h1 {
+    color: #1f2328;
+}
+
+/* 4. Garante que a Bio fique em um cinza escuro legível */
+body.light-mode .bio {
+    color: #57606a;
+}
+
+/* 5. Altera o padrão dos botões de link no modo claro */
+body.light-mode .link-button {
+    background-color: #f6f8fa; /* Fundo dos botões cinza claro */
+    color: #1f2328;            /* Texto dos botões escuro */
+    border-color: #d0d7de;     /* Borda dos botões sutil */
+}
+
+.container {
+    text-align: center;
+    
+    /* 📱 O SEGREDO PARA CELULAR:
+       Dizemos que a largura padrão deve ser 92% da tela. 
+       Assim, ele nunca vai vazar para os lados e sempre deixará uma bordinha sutil respirando. */
+    width: 90%; 
+    
+    /* 💻 O SEGREDO PARA PC:
+       Quando a tela for grande (PC), ele tenta crescer até os 92%, mas trava no limite de 380px. */
+    max-width: 340px; 
+    
+    /* Mantém os estilos do card profissional que você curtiu */
+    background-color: #161b22; 
+    padding: 28px 20px;        /* Ajustei sutilmente o padding para dar mais espaço interno no celular */
+    border-radius: 12px;       
+    border: 1px solid #30363d; 
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); 
+}
+
+.profile-pic {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid #0077B5;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 15px;
+}
+
+h1 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.bio {
+    font-size: 0.9rem;
+    color: #8b949e;
+    margin-bottom: 30px;
+}
+
+.links-container {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+/* ==========================================
+   SWITCH DARK MODE 
+   ========================================== */ 
+.theme-switch {
+    display: inline-block;
+    cursor: pointer;
+    margin-bottom: 0px;
+    margin-top: 20px;
+
+    /* 🛠️ CONTROLADOR DE TAMANHO REAL: 
+       Mude de 18px para menos se quiser ainda menor */
+    --toggle-size: 13px; 
+    
+    --container-width: 5.625em;
+    --container-height: 2.5em;
+    --container-radius: 6.25em;
+    --container-light-bg: #3D7EAE;
+    --container-night-bg: #1D1F2C;
+    --circle-container-diameter: 3.375em;
+    --sun-moon-diameter: 2.125em;
+    --sun-bg: #ECCA2F;
+    --moon-bg: #C4C9D1;
+    --spot-color: #959DB1;
+    --circle-container-offset: calc((var(--circle-container-diameter) - var(--container-height)) / 2 * -1);
+    --stars-color: #fff;
+    --clouds-color: #F3FDFF;
+    --back-clouds-color: #AACADF;
+    --transition: .5s cubic-bezier(0, -0.02, 0.4, 1.25);
+    --circle-transition: .3s cubic-bezier(0, -0.02, 0.35, 1.17);
+}
+
+.theme-switch, .theme-switch *, .theme-switch *::before, .theme-switch *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-size: var(--toggle-size);
+}
+
+.theme-switch__container {
+    width: var(--container-width);
+    height: var(--container-height);
+    background-color: var(--container-light-bg);
+    border-radius: var(--container-radius);
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0em -0.062em 0.062em rgba(0, 0, 0, 0.25), 0em 0.062em 0.125em rgba(255, 255, 255, 0.94);
+    transition: var(--transition);
+    position: relative;
+}
+
+.theme-switch__container::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    box-shadow: 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset, 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset;
+    border-radius: var(--container-radius);
+}
+
+/* Opacidade zero mantendo o clique ativo */
+.theme-switch__checkbox {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.theme-switch__circle-container {
+    width: var(--circle-container-diameter);
+    height: var(--circle-container-diameter);
+    background-color: rgba(255, 255, 255, 0.1);
+    position: absolute;
+    left: var(--circle-container-offset);
+    top: var(--circle-container-offset);
+    border-radius: var(--container-radius);
+    box-shadow: inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), 0 0 0 0.625em rgba(255, 255, 255, 0.1), 0 0 0 1.25em rgba(255, 255, 255, 0.1);
+    display: flex;
+    transition: var(--circle-transition);
+    pointer-events: none;
+}
+
+.theme-switch__sun-moon-container {
+    pointer-events: auto;
+    position: relative;
+    z-index: 2;
+    width: var(--sun-moon-diameter);
+    height: var(--sun-moon-diameter);
+    margin: auto;
+    border-radius: var(--container-radius);
+    background-color: var(--sun-bg);
+    box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #a1872a inset;
+    filter: drop-shadow(0.062em 0.125em 0.125em rgba(0, 0, 0, 0.25)) drop-shadow(0em 0.062em 0.125em rgba(0, 0, 0, 0.25));
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.theme-switch__moon {
+    transform: translateX(100%);
+    width: 100%;
+    height: 100%;
+    background-color: var(--moon-bg);
+    border-radius: inherit;
+    box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #969696 inset;
+    transition: var(--transition);
+    position: relative;
+}
+
+.theme-switch__spot {
+    position: absolute;
+    top: 0.75em;
+    left: 0.312em;
+    width: 0.75em;
+    height: 0.75em;
+    border-radius: var(--container-radius);
+    background-color: var(--spot-color);
+    box-shadow: 0em 0.0312em 0.062em rgba(0, 0, 0, 0.25) inset;
+}
+
+.theme-switch__spot:nth-of-type(2) {
+    width: 0.375em;
+    height: 0.375em;
+    top: 0.937em;
+    left: 1.375em;
+}
+
+.theme-switch__spot:nth-last-of-type(3) {
+    width: 0.25em;
+    height: 0.25em;
+    top: 0.312em;
+    left: 0.812em;
+}
+
+.theme-switch__clouds {
+    width: 1.25em;
+    height: 1.25em;
+    background-color: var(--clouds-color);
+    border-radius: var(--container-radius);
+    position: absolute;
+    bottom: -0.625em;
+    left: 0.312em;
+    box-shadow: 0.937em 0.312em var(--clouds-color), -0.312em -0.312em var(--back-clouds-color), 1.437em 0.375em var(--clouds-color), 0.5em -0.125em var(--back-clouds-color), 2.187em 0 var(--clouds-color), 1.25em -0.062em var(--back-clouds-color), 2.937em 0.312em var(--clouds-color), 2em -0.312em var(--back-clouds-color), 3.625em -0.062em var(--clouds-color), 2.625em 0em var(--back-clouds-color), 4.5em -0.312em var(--clouds-color), 3.375em -0.437em var(--back-clouds-color), 4.625em -1.75em 0 0.437em var(--clouds-color), 4em -0.625em var(--back-clouds-color), 4.125em -2.125em 0 0.437em var(--clouds-color);
+    transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
+}
+
+.theme-switch__stars-container {
+    position: absolute;
+    color: var(--stars-color);
+    top: -100%;
+    left: 0.312em;
+    width: 2.75em;
+    height: auto;
+    transition: var(--transition);
+}
+
+/* ACTIONS DO INTERRUPTOR */
+.theme-switch__checkbox:checked + .theme-switch__container {
+    background-color: var(--container-night-bg);
+}
+
+.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__circle-container {
+    left: calc(100% - var(--circle-container-offset) - var(--circle-container-diameter));
+}
+
+.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__circle-container:hover {
+    left: calc(100% - var(--circle-container-offset) - var(--circle-container-diameter) - 0.187em);
+}
+
+.theme-switch__circle-container:hover {
+    left: calc(var(--circle-container-offset) + 0.187em);
+}
+
+.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__moon {
+    transform: translate(0);
+}
+
+.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__clouds {
+    bottom: -4.062em;
+}
+
+.theme-switch__checkbox:checked + .theme-switch__container .theme-switch__stars-container {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* LINKS STYLE */
+.link-button {
+    display: block;
+    background-color: #21262d;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px solid #30363d;
+    transition: all 0.3s ease;
+}
+
+.link-button:hover {
+    transform: translateY(-2px);
+    color: #ffffff;
+}
+
+.link-button.github:hover {
+    background-color: #f0f6fc;
+    border-color: #f0f6fc;
+    color: #0d1117;
+}
+
+.link-button.linkedin:hover {
+    background-color: #0077b5;
+    border-color: #0077b5;
+}
+
+.link-button.x-twitter:hover {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #000000;
+}
+
+.link-button.instagram:hover {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    border-color: #e6683c;
+}
+
+.link-button.whatsapp:hover {
+    background-color: #25d366;
+    border-color: #25d366;
+}
+
+/* =======================================================
+   Ajustes de Hover específicos para o Light Mode
+   ======================================================= */
+
+/* Quando o site estiver claro, o hover do GitHub fica com um cinza sutil */
+body.light-mode .link-button.github:hover {
+    background-color: #eaeef2;
+    border-color: #d0d7de;
+    color: #1f2328; /* Texto continua escuro */
+}
+
+/* Quando o site estiver claro, o hover do X (Twitter) também fica cinza sutil */
+body.light-mode .link-button.x-twitter:hover {
+    background-color: #eaeef2;
+    border-color: #d0d7de;
+    color: #1f2328; /* Texto continua escuro */
+}
